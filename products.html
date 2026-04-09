@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - BuyGaram</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation  -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>BuyGaram</span>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="products.html" class="active">Products</a>
+                    <a href="vendors.html">Vendors</a>
+                    <a href="cart.html" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <button class="user-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Account</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="login.html">Login</a>
+                            <a href="register.html">Register</a>
+                            <a href="profile.html">My Profile</a>
+                            <a href="orders.html">My Orders</a>
+                            <a href="#" id="logoutBtn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 30px 0;">
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 30px;">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar">
+                <div class="filter-section">
+                    <h3>Categories</h3>
+                    <div class="filter-group">
+                        <label><input type="checkbox" value="groceries"> Groceries</label>
+                        <label><input type="checkbox" value="clothing"> Clothing</label>
+                        <label><input type="checkbox" value="electronics"> Electronics</label>
+                        <label><input type="checkbox" value="home"> Home & Garden</label>
+                        <label><input type="checkbox" value="books"> Books</label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Price Range</h3>
+                    <div class="price-range">
+                        <input type="number" id="minPrice" placeholder="Min" value="0">
+                        <span>to</span>
+                        <input type="number" id="maxPrice" placeholder="Max" value="10000">
+                        <button class="btn btn-primary" onclick="applyPriceFilter()">Apply</button>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Rating</h3>
+                    <div class="filter-group">
+                        <label><input type="checkbox" value="5"> ★★★★★ (5 stars)</label>
+                        <label><input type="checkbox" value="4"> ★★★★☆ (4+ stars)</label>
+                        <label><input type="checkbox" value="3"> ★★★☆☆ (3+ stars)</label>
+                        <label><input type="checkbox" value="2"> ★★☆☆☆ (2+ stars)</label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Availability</h3>
+                    <div class="filter-group">
+                        <label><input type="checkbox" checked> In Stock</label>
+                        <label><input type="checkbox"> Out of Stock</label>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary btn-block" onclick="resetFilters()" style="margin-top: 20px;">Reset Filters</button>
+            </aside>
+
+            <!-- Main Content -->
+            <div>
+                <div class="products-header">
+                    <h1>All Products</h1>
+                    <div class="sort-controls">
+                        <label>Sort by:</label>
+                        <select id="sortBy" onchange="applySorting()">
+                            <option value="latest">Latest</option>
+                            <option value="popularity">Popularity</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be added here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About BuyGaram</h3>
+                    <p>Your trusted multi-vendor marketplace supporting independent vendors and quality products.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BuyGaram. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .sort-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sort-controls select {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .filters-sidebar {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+
+        .filter-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+        }
+
+        .filter-section h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .filter-group input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .price-range {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .price-range > div {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .price-range input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .pagination button {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pagination button:hover,
+        .pagination button.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .sort-controls {
+                width: 100%;
+            }
+
+            .filters-sidebar {
+                display: none;
+            }
+
+            main > .container > div {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        const mockProducts = [
+            {
+                id: 1,
+                name: 'Premium Basmati Rice',
+                vendor: 'Rice Palace',
+                price: 450,
+                originalPrice: 550,
+                rating: 4.5,
+                reviews: 234,
+                image: 'https://via.placeholder.com/300x300?text=Basmati+Rice',
+                category: 'groceries',
+                badge: '-18%'
+            },
+            {
+                id: 2,
+                name: 'Organic Honey',
+                vendor: 'Pure Hive',
+                price: 380,
+                originalPrice: 450,
+                rating: 4.8,
+                reviews: 156,
+                image: 'https://via.placeholder.com/300x300?text=Honey',
+                category: 'groceries',
+                badge: '-15%'
+            },
+            {
+                id: 3,
+                name: 'Spice Collection',
+                vendor: 'Spice Master',
+                price: 320,
+                originalPrice: 400,
+                rating: 4.3,
+                reviews: 89,
+                image: 'https://via.placeholder.com/300x300?text=Spices',
+                category: 'groceries',
+                badge: '-20%'
+            },
+            // Add more products as needed
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 12;
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            }).format(price);
+        }
+
+        function formatRating(rating) {
+            return '★'.repeat(Math.floor(rating)) + '☆'.repeat(5 - Math.floor(rating));
+        }
+
+        function createProductCard(product) {
+            const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+            return `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        <span class="product-badge">${discount}% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-vendor">${product.vendor}</p>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-rating">
+                            <span class="stars">${formatRating(product.rating)}</span>
+                            <span>(${product.reviews})</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">${formatPrice(product.price)}</span>
+                            <span class="original-price">${formatPrice(product.originalPrice)}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart(${product.id}, '${product.name}', ${product.price})">
+                                <i class="fas fa-shopping-cart"></i> Add
+                            </button>
+                            <button class="btn-wishlist" onclick="toggleWishlist(${product.id}, event)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const displayedProducts = mockProducts.slice(start, end);
+
+            grid.innerHTML = displayedProducts.map(p => createProductCard(p)).join('');
+        }
+
+        function applySorting() {
+            const sortBy = document.getElementById('sortBy').value;
+            const sorted = [...mockProducts];
+
+            switch (sortBy) {
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    sorted.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'popularity':
+                    sorted.sort((a, b) => b.reviews - a.reviews);
+                    break;
+            }
+
+            mockProducts.length = 0;
+            mockProducts.push(...sorted);
+            currentPage = 1;
+            loadProducts();
+        }
+
+        function applyPriceFilter() {
+            const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+            
+            const filtered = mockProducts.filter(p => p.price >= minPrice && p.price <= maxPrice);
+            
+            alert(`Found ${filtered.length} products in your price range`);
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('.filter-group input').forEach(input => {
+                if (input.type === 'checkbox') input.checked = false;
+            });
+            currentPage = 1;
+            loadProducts();
+        }
+
+        function addToCart(id, name, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`${name} added to cart!`);
+        }
+
+        function toggleWishlist(id, event) {
+            event.stopPropagation();
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const btn = event.currentTarget;
+            
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(wid => wid !== id);
+                btn.classList.remove('active');
+            } else {
+                wishlist.push(id);
+                btn.classList.add('active');
+            }
+            
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = count;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

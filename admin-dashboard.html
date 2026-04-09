@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BuyGaram</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>BuyGaram Admin</span>
+                </div>
+                <div style="flex: 1;"></div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <div class="user-menu">
+                        <button class="user-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Admin</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="admin-profile.html">Profile</a>
+                            <a href="admin-settings.html">Settings</a>
+                            <a href="#" id="logoutBtn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div style="display: grid; grid-template-columns: 250px 1fr;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" style="background: var(--light-bg); min-height: 100vh; padding: 20px; position: sticky; top: 80px;">
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" onclick="showSection('overview')">
+                    <i class="fas fa-chart-line"></i> Overview
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('users')">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('vendors')">
+                    <i class="fas fa-store"></i> Vendors
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('products')">
+                    <i class="fas fa-box"></i> Products
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('orders')">
+                    <i class="fas fa-receipt"></i> Orders
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('payments')">
+                    <i class="fas fa-credit-card"></i> Payments
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('reports')">
+                    <i class="fas fa-file-chart-line"></i> Reports
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main" style="padding: 30px;">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section">
+                <h1>Dashboard Overview</h1>
+                <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px;">
+                    <div class="stat-card" style="background: white; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary-color); box-shadow: var(--shadow-sm);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <p style="color: var(--text-light); margin-bottom: 5px;">Total Revenue</p>
+                                <h2 style="margin: 0;">$2,45,234</h2>
+                                <span style="color: var(--success-color); font-size: 0.85rem;">+12.5% this month</span>
+                            </div>
+                            <i class="fas fa-dollar-sign" style="font-size: 2.5rem; color: var(--primary-color); opacity: 0.2;"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background: white; padding: 20px; border-radius: 12px; border-left: 4px solid var(--success-color); box-shadow: var(--shadow-sm);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <p style="color: var(--text-light); margin-bottom: 5px;">Total Users</p>
+                                <h2 style="margin: 0;">12,456</h2>
+                                <span style="color: var(--success-color); font-size: 0.85rem;">+234 new users</span>
+                            </div>
+                            <i class="fas fa-users" style="font-size: 2.5rem; color: var(--success-color); opacity: 0.2;"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background: white; padding: 20px; border-radius: 12px; border-left: 4px solid var(--warning-color); box-shadow: var(--shadow-sm);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <p style="color: var(--text-light); margin-bottom: 5px;">Total Orders</p>
+                                <h2 style="margin: 0;">45,678</h2>
+                                <span style="color: var(--success-color); font-size: 0.85rem;">+567 new orders</span>
+                            </div>
+                            <i class="fas fa-receipt" style="font-size: 2.5rem; color: var(--warning-color); opacity: 0.2;"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background: white; padding: 20px; border-radius: 12px; border-left: 4px solid var(--secondary-color); box-shadow: var(--shadow-sm);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <p style="color: var(--text-light); margin-bottom: 5px;">Active Vendors</p>
+                                <h2 style="margin: 0;">1,234</h2>
+                                <span style="color: var(--success-color); font-size: 0.85rem;">+45 this month</span>
+                            </div>
+                            <i class="fas fa-store" style="font-size: 2.5rem; color: var(--secondary-color); opacity: 0.2;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Recent Orders</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Vendor</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD001</td>
+                            <td>John Doe</td>
+                            <td>Rice Palace</td>
+                            <td>$250.00</td>
+                            <td><span style="background: var(--success-color); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.85rem;">Delivered</span></td>
+                            <td>2026-04-08</td>
+                            <td><button class="btn btn-small btn-primary">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD002</td>
+                            <td>Jane Smith</td>
+                            <td>Pure Hive</td>
+                            <td>$180.00</td>
+                            <td><span style="background: var(--warning-color); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.85rem;">Shipped</span></td>
+                            <td>2026-04-07</td>
+                            <td><button class="btn btn-small btn-primary">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users-section" class="content-section" style="display: none;">
+                <h1>User Management</h1>
+                <div style="margin-bottom: 20px;">
+                    <input type="text" placeholder="Search users..." style="padding: 10px 15px; border: 1px solid var(--border-color); border-radius: 6px; width: 300px;">
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#USR001</td>
+                            <td>John Doe</td>
+                            <td>john@example.com</td>
+                            <td>Customer</td>
+                            <td><span style="background: var(--success-color); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.85rem;">Active</span></td>
+                            <td>2026-01-15</td>
+                            <td style="display: flex; gap: 10px;">
+                                <button class="btn btn-small btn-primary">Edit</button>
+                                <button class="btn btn-small" style="background: var(--danger-color); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer;">Suspend</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#USR002</td>
+                            <td>Jane Smith</td>
+                            <td>jane@example.com</td>
+                            <td>Vendor</td>
+                            <td><span style="background: var(--success-color); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.85rem;">Active</span></td>
+                            <td>2026-02-20</td>
+                            <td style="display: flex; gap: 10px;">
+                                <button class="btn btn-small btn-primary">Edit</button>
+                                <button class="btn btn-small" style="background: var(--danger-color); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer;">Suspend</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Vendors Section -->
+            <section id="vendors-section" class="content-section" style="display: none;">
+                <h1>Vendor Management</h1>
+                <button class="btn btn-primary" style="margin-bottom: 20px;">Approve Pending Vendors</button>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Vendor ID</th>
+                            <th>Store Name</th>
+                            <th>Owner</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Products</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#VEN001</td>
+                            <td>Rice Palace</td>
+                            <td>Raj Kumar</td>
+                            <td>raj@ricepalace.com</td>
+                            <td><span style="background: var(--success-color); color: white; padding: 5px 10px; border-radius: 20px;">Approved</span></td>
+                            <td>156</td>
+                            <td><button class="btn btn-small btn-primary">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products-section" class="content-section" style="display: none;">
+                <h1>Product Moderation</h1>
+                <div style="margin-bottom: 20px;">
+                    <select style="padding: 10px 15px; border: 1px solid var(--border-color); border-radius: 6px;">
+                        <option>All Status</option>
+                        <option>Pending Review</option>
+                        <option>Approved</option>
+                        <option>Rejected</option>
+                    </select>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Name</th>
+                            <th>Vendor</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PRD001</td>
+                            <td>Premium Basmati Rice</td>
+                            <td>Rice Palace</td>
+                            <td>Groceries</td>
+                            <td><span style="background: var(--success-color); color: white; padding: 5px 10px; border-radius: 20px;">Approved</span></td>
+                            <td style="display: flex; gap: 10px;">
+                                <button class="btn btn-small btn-primary">Review</button>
+                                <button class="btn btn-small" style="background: var(--danger-color); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer;">Remove</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders-section" class="content-section" style="display: none;">
+                <h1>Order Management</h1>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD001</td>
+                            <td>John Doe</td>
+                            <td>$250.00</td>
+                            <td><span style="background: var(--success-color); color: white; padding: 5px 10px; border-radius: 20px;">Delivered</span></td>
+                            <td><span style="background: var(--success-color); color: white; padding: 5px 10px; border-radius: 20px;">Completed</span></td>
+                            <td>2026-04-08</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Payments Section -->
+            <section id="payments-section" class="content-section" style="display: none;">
+                <h1>Payment Management</h1>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Order</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PAY001</td>
+                            <td>#ORD001</td>
+                            <td>$250.00</td>
+                            <td>Credit Card</td>
+                            <td><span style="background: var(--success-color); color: white; padding: 5px 10px; border-radius: 20px;">Completed</span></td>
+                            <td>2026-04-08</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="content-section" style="display: none;">
+                <h1>Reports</h1>
+                <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: var(--shadow-sm);">
+                    <p>Detailed reports and analytics will be displayed here.</p>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section" style="display: none;">
+                <h1>Admin Settings</h1>
+                <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: var(--shadow-sm);">
+                    <div class="form-group">
+                        <label>Platform Name</label>
+                        <input type="text" value="BuyGaram">
+                    </div>
+                    <div class="form-group">
+                        <label>Commission Rate (%)</label>
+                        <input type="number" value="15" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Support Email</label>
+                        <input type="email" value="support@buygaram.com">
+                    </div>
+                    <button class="btn btn-primary">Save Changes</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: 50px;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 BuyGaram. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .admin-sidebar {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .content-section {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                display: none;
+            }
+
+            .admin-main {
+                grid-column: 1;
+            }
+        }
+    </style>
+
+    <script>
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const section = document.getElementById(sectionName + '-section');
+            if (section) {
+                section.style.display = 'block';
+            }
+
+            // Update active menu item
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.menu-item').classList.add('active');
+
+            return false;
+        }
+    </script>
+</body>
+</html>
