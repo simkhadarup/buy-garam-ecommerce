@@ -6,8 +6,6 @@
 
 ---
 
-
-
 ##  Project Overview
 
 ### What is BuyGaram?
@@ -28,9 +26,6 @@ This is a **demonstration prototype** showing:
 - Component architecture
 -  CSS animations and transitions
 
-### Important Note
-
-This frontend prototype uses **mock data stored in JavaScript arrays** to simulate marketplace functionality. It is **NOT connected to any backend database or API**. All data is temporary and will be lost on page refresh.
 
 ---
 
